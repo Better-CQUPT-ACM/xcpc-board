@@ -31,6 +31,9 @@ func (f *Files) write(name string, data []byte) error {
 	}
 	defer os.Remove(temp.Name())
 	_, err = temp.Write(data)
+	if err == nil {
+		err = temp.Sync()
+	}
 	if closeErr := temp.Close(); err == nil {
 		err = closeErr
 	}
@@ -88,7 +91,28 @@ func (f *Files) remove(name string) error {
 }
 
 func (f *Files) Purge(id string) error {
-	return errors.Join(f.remove(id+".xlsx"), f.remove(id+".json"))
+	return errors.Join(f.remove(id+".xlsx"), f.remove(id+".json"), f.remove(id+".monitor.json"))
+}
+
+// Monitor updates must not change the board file's last successful sync time.
+func (f *Files) LoadMonitor(id string) (model.Monitor, error) {
+	data, err := os.ReadFile(filepath.Join(f.dir, id+".monitor.json"))
+	if os.IsNotExist(err) {
+		return model.Monitor{}, nil
+	}
+	var monitor model.Monitor
+	if err == nil {
+		err = json.Unmarshal(data, &monitor)
+	}
+	return monitor, err
+}
+
+func (f *Files) SaveMonitor(id string, monitor model.Monitor) error {
+	data, err := json.Marshal(monitor)
+	if err != nil {
+		return err
+	}
+	return f.write(id+".monitor.json", data)
 }
 
 // The disk cache contains the unmodified display names and per-contest

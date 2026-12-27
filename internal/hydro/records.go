@@ -104,7 +104,8 @@ func (h *Client) attachRecords(ctx context.Context, data *hydroBoard, b *model.B
 		// cannot be cleared by this pass. Never read pages during a freeze.
 		full = h.reconcile.Swap(false) || full
 		if changed || full {
-			if complete := h.syncRecords(ctx, targets, data.Tdoc.DomainID, full); full && !complete {
+			b.RecordsUnavailable = !h.syncRecords(ctx, targets, data.Tdoc.DomainID, full)
+			if full && b.RecordsUnavailable {
 				h.reconcile.Store(true)
 			}
 		}

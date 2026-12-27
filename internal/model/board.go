@@ -21,15 +21,16 @@ func AccountKey(id, account string) string {
 }
 
 type Board struct {
-	MatchKeys map[string]string `json:"-"`
-	ID        string            `json:"id"`
-	Title     string            `json:"title"`
-	Start     int64             `json:"start"`
-	End       int64             `json:"end"`
-	Freeze    int64             `json:"freeze"`
-	Unlocked  bool              `json:"unlocked"`
-	Problems  []Problem         `json:"problems"`
-	Players   []Player          `json:"players"`
+	RecordsUnavailable bool              `json:"-"` // This fetch failed to load Hydro's record pages.
+	MatchKeys          map[string]string `json:"-"`
+	ID                 string            `json:"id"`
+	Title              string            `json:"title"`
+	Start              int64             `json:"start"`
+	End                int64             `json:"end"`
+	Freeze             int64             `json:"freeze"`
+	Unlocked           bool              `json:"unlocked"`
+	Problems           []Problem         `json:"problems"`
+	Players            []Player          `json:"players"`
 }
 
 type Problem struct {

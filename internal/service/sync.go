@@ -51,7 +51,11 @@ func (m *Manager) Close() {
 	m.cancel()
 	for _, e := range m.events {
 		e.stopTimer()
-		e.disconnect()
+		// A shutdown may interrupt the current push batch before its log entry.
+		if e.pendingPush.count > 0 || e.Syncing && e.LastPushAt != 0 {
+			m.saveMonitor(e)
+		}
+		m.disconnect(e)
 	}
 	m.mu.Unlock()
 	m.workers.Wait()
@@ -85,14 +89,14 @@ func (e *event) nextSync(now time.Time) time.Time {
 func (m *Manager) schedule(e *event) {
 	e.stopTimer()
 	if m.once || e.Paused || e.Blocked || e.finished() || m.ctx.Err() != nil {
-		e.disconnect()
+		m.disconnect(e)
 		return
 	}
 	if e.Syncing {
 		return
 	}
 	if e.startsIn() > 0 {
-		e.disconnect()
+		m.disconnect(e)
 	} else if e.watch != nil && e.stopWatch == nil && e.raw != nil && e.Error == "" {
 		ctx, cancel := context.WithCancel(m.ctx)
 		e.stopWatch = cancel
@@ -158,7 +162,7 @@ func (m *Manager) fetch(e *event, allowUnlock bool) {
 			// A request started just before the deadline may still contain
 			// pre-finish rows. Always take exactly one closing snapshot.
 			if !m.once && !e.Paused && !e.Blocked && started.Unix() < e.End && e.finished() {
-				e.disconnect()
+				m.disconnect(e)
 				m.fetch(e, false)
 				return
 			}
@@ -170,7 +174,7 @@ func (m *Manager) fetch(e *event, allowUnlock bool) {
 			// The closing request may race an unlock on Hydro. Only an
 			// explicit post-contest sync may release a previously frozen board.
 			if frozen && b.Unlocked && !allowUnlock {
-				e.logLive("Hydro 已解榜，等待管理员手动同步")
+				m.logLive(e, "Hydro 已解榜，等待管理员手动同步")
 				return
 			}
 			err = e.setBoard(b, now)
@@ -179,7 +183,7 @@ func (m *Manager) fetch(e *event, allowUnlock bool) {
 		e.Blocked = unauthorized || (errors.Is(err, model.ErrSchedule) && e.startsIn() == 0)
 		if err != nil {
 			if push.count > 0 {
-				e.logLive(fmt.Sprintf("收到 %d 条推送，榜单同步失败", push.count))
+				m.logLive(e, fmt.Sprintf("收到 %d 条推送，榜单同步失败", push.count))
 			}
 			e.Error = err.Error()
 			e.changed.notify()
@@ -201,9 +205,9 @@ func (m *Manager) fetch(e *event, allowUnlock bool) {
 			e.Error = ""
 			switch {
 			case frozen && b.Unlocked:
-				e.logLive("已手动同步解榜成绩")
+				m.logLive(e, "已手动同步解榜成绩")
 			case !b.Unlocked && b.Freeze > 0 && now >= b.Freeze && (!frozen || previousUpdate < b.Freeze):
-				e.logLive("榜单已封榜，后续提交逐条显示为 Frozen")
+				m.logLive(e, "榜单已封榜，后续提交逐条显示为 Frozen")
 			}
 		}
 		previous := e.listing()
@@ -214,7 +218,7 @@ func (m *Manager) fetch(e *event, allowUnlock bool) {
 		if err == nil && push.count > 0 {
 			delay := time.Since(push.last).Milliseconds()
 			e.SyncDelayMs = &delay
-			e.logLive(fmt.Sprintf("收到 %d 条推送，榜单已同步，用时 %d 毫秒", push.count, delay))
+			m.logLive(e, fmt.Sprintf("收到 %d 条推送，榜单已同步，用时 %d 毫秒", push.count, delay))
 		}
 		if m.store != nil && m.store.SaveBoard(b) != nil {
 			e.Error = "已同步，但无法将最新榜单保存到本机"

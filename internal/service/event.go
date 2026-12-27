@@ -89,6 +89,34 @@ func excludeAdmin(b *model.Board) (rerank bool) {
 	return rerank
 }
 
+// After a restart the Hydro client has no record cache yet. Only carry over
+// public history for unchanged cells when the record endpoint failed.
+func restoreRecords(b, prev *model.Board) {
+	if prev == nil || prev.ID != b.ID || prev.Start != b.Start || prev.End != b.End ||
+		prev.Unlocked != b.Unlocked || prev.Freeze != b.Freeze || !slices.Equal(prev.Problems, b.Problems) {
+		return
+	}
+	byID := make(map[string]*model.Player, len(prev.Players))
+	for i := range prev.Players {
+		p := &prev.Players[i]
+		byID[p.ID] = p
+	}
+	for i := range b.Players {
+		p := &b.Players[i]
+		old := byID[p.ID]
+		if old == nil || len(p.Records) != 0 {
+			continue
+		}
+		for _, r := range old.Records {
+			j := r.Problem
+			if j >= 0 && j < len(p.Cells) && j < len(old.Cells) && p.Cells[j] != nil &&
+				old.Cells[j] != nil && *p.Cells[j] == *old.Cells[j] {
+				p.Records = append(p.Records, r)
+			}
+		}
+	}
+}
+
 // Apply the same freeze boundary to new snapshots and restored disk caches,
 // before publishing, matching names or saving any replacement.
 func (e *event) setBoard(b *model.Board, updated int64) error {
@@ -109,6 +137,9 @@ func (e *event) setBoard(b *model.Board, updated int64) error {
 		}
 	}
 	rerank := excludeAdmin(b)
+	if b.RecordsUnavailable {
+		restoreRecords(b, e.raw)
+	}
 	if !b.Unlocked && b.Freeze > 0 {
 		locked := now >= b.Freeze
 		cutoff := b.Freeze - b.Start

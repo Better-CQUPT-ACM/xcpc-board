@@ -79,32 +79,38 @@ type Preview struct {
 	Samples []Sample `json:"samples"`
 }
 
-// LiveEntry is an in-memory, administrator-only summary. Never attach record payloads.
+// LiveEntry is an administrator-only summary. Never attach record payloads.
 type LiveEntry struct {
 	At      int64  `json:"at"`
 	Message string `json:"message"`
 }
 
-type Event struct {
-	Settings
-	ID          string      `json:"id"`
-	Name        string      `json:"name"`
-	Start       int64       `json:"start"`
-	End         int64       `json:"end"`
-	Freeze      int64       `json:"freeze"`
-	Unlocked    bool        `json:"unlocked"`
-	Players     int         `json:"players"`
-	Problems    int         `json:"problems"`
-	Updated     int64       `json:"updated"`
-	Finished    bool        `json:"finished"`
-	StartsIn    int64       `json:"startsIn"`
-	Blocked     bool        `json:"blocked"`
-	Syncing     bool        `json:"syncing"`
-	Live        bool        `json:"live"`
-	LastPushAt  int64       `json:"lastPushAt"` // Unix milliseconds, zero until the first contest record.
+// Monitor holds only historical metrics. A connection's live state, pending
+// requests and authentication must never be restored from disk.
+type Monitor struct {
+	LastPushAt  int64       `json:"lastPushAt"`
 	SyncDelayMs *int64      `json:"syncDelayMs"`
 	Reconnects  int         `json:"reconnects"`
 	LiveLog     []LiveEntry `json:"liveLog,omitempty"`
-	Error       string      `json:"error"`
-	Roster      *Counts     `json:"roster"`
+}
+
+type Event struct {
+	Settings
+	Monitor
+	ID       string  `json:"id"`
+	Name     string  `json:"name"`
+	Start    int64   `json:"start"`
+	End      int64   `json:"end"`
+	Freeze   int64   `json:"freeze"`
+	Unlocked bool    `json:"unlocked"`
+	Players  int     `json:"players"`
+	Problems int     `json:"problems"`
+	Updated  int64   `json:"updated"`
+	Finished bool    `json:"finished"`
+	StartsIn int64   `json:"startsIn"`
+	Blocked  bool    `json:"blocked"`
+	Syncing  bool    `json:"syncing"`
+	Live     bool    `json:"live"`
+	Error    string  `json:"error"`
+	Roster   *Counts `json:"roster"`
 }

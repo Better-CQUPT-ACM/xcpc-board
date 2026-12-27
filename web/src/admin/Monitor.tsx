@@ -60,7 +60,7 @@ export default function Monitor({ c, once }: Props) {
             Hydro 长连接
             <Connection c={c} once={once} />
           </CardTitle>
-          <CardDescription>本次启动以来的数据，均为北京时间。</CardDescription>
+          <CardDescription>按赛事累计统计，时间均为北京时间。</CardDescription>
         </CardHeader>
         <CardContent className="px-4 sm:px-6">
           <dl className="metrics grid grid-cols-2 gap-y-4 border-t pt-4 @2xl:grid-cols-[1.4fr_1fr_1fr] [&_dt]:flex [&_dt]:items-center [&_dt]:gap-1.5 [&_dt]:text-sm [&_dt]:text-muted-foreground [&_svg]:size-4 [&_dd]:mt-1.5 [&_dd]:text-xl [&_dd]:font-semibold [&_dd]:tabular-nums">
@@ -117,7 +117,7 @@ export default function Monitor({ c, once }: Props) {
               {logs.length} 条
             </Badge>
           </CardTitle>
-          <CardDescription>内存保留最近 50 条，重启后清空。</CardDescription>
+          <CardDescription>本地保留最近 50 条，重启后可继续查看。</CardDescription>
         </CardHeader>
         <CardContent className="min-w-0 border-t px-0 [&_[data-slot=table-container]]:max-h-[60svh]">
           {logs.length ? (

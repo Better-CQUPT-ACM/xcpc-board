@@ -80,6 +80,12 @@ func New(cfg config.Config) (*Manager, error) {
 				return nil, fmt.Errorf("读取名单 %s.xlsx 失败，%w", e.ID, err)
 			}
 			e.names = names.Index(e.ID)
+			if monitor, err := m.store.LoadMonitor(e.ID); err == nil {
+				monitor.LiveLog = monitor.LiveLog[:min(len(monitor.LiveLog), liveLogLimit)]
+				e.Monitor = monitor
+			} else {
+				log.Printf("赛事 %s 的连接监控记录不可用", e.ID)
+			}
 			cached, updated, err := m.store.LoadBoard(e.ID)
 			if err == nil && cached != nil {
 				err = e.setBoard(cached, updated)
@@ -321,7 +327,7 @@ func (m *Manager) Delete(id string) error {
 		m.publishDirectory()
 	}
 	e.stopTimer()
-	e.disconnect()
+	m.disconnect(e)
 	e.changed.notify()
 	m.notifyAdmin()
 	if e.cancel != nil {
