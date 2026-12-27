@@ -1,4 +1,5 @@
 import './xcpcio.css'
+import { applyBalloonColors, type BoardProblem } from './board'
 import { modes, type Mode } from './contest'
 import { boardMessages } from './boardMessages'
 import { pageLinks } from './pagination'
@@ -16,6 +17,7 @@ history.replaceState(history.state, '', url)
 
 type Snapshot = {
   mode: Mode
+  contest: { problems: BoardProblem[] }
   canResolve: boolean
   frozen: boolean
   submissions: { estimated?: boolean }[]
@@ -40,6 +42,7 @@ function onBoardLocale(composer: Composer, locale: string) {
 }
 
 function onBoardSnapshot(snapshot: Snapshot, headers: Headers) {
+  applyBalloonColors(snapshot.contest.problems)
   policy = refreshPolicy(headers)
   if (mode !== snapshot.mode) {
     mode = snapshot.mode

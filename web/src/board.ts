@@ -1,5 +1,19 @@
 import type { Mode } from './contest'
 
+const balloonColors = [
+  '#ea0000', '#c6dc8b', '#f1bf1e', '#01c2cb', '#ecda00', '#006235', '#ef8900',
+  '#0053c3', '#00a74e', '#eea4c1', '#4cb4df', '#272727', '#a577d7',
+]
+
+export type BoardProblem = { balloon_color?: { background_color: string } }
+
+export function applyBalloonColors(problems: BoardProblem[]) {
+  // XCPCIO chooses the text color from the background when it builds each problem.
+  problems.forEach((problem, i) => {
+    problem.balloon_color ??= { background_color: balloonColors[i % balloonColors.length] }
+  })
+}
+
 export type Contest = {
   id: string
   title: string
