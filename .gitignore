@@ -1,0 +1,40 @@
+# 本地文档
+*.md
+
+# 本地配置、凭据与私钥
+.env
+.env.*
+!/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 赛事快照与导入、导出的名单
+/data/
+*.csv
+*.xls
+*.xlsx
+*.xlsm
+
+# 依赖、构建产物与测试输出
+/web/node_modules/
+/web/dist/
+/web/coverage/
+*.tsbuildinfo
+/bin/
+*.exe
+/xcpc-board
+/acm
+*.test
+coverage.out
+
+# 本地日志、备份与编辑器配置
+*.log
+*.bak
+*.tmp
+*.tar.gz
+*.zip
+.DS_Store
+.idea/
+.vscode/

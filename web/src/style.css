@@ -1,0 +1,113 @@
+:root {
+  --accent: #1854d1;
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #374151;
+  --muted: #697587;
+  --line: #dfe4eb;
+  --panel: #f8f9fc;
+  --mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px/1.5 system-ui,
+    'Microsoft YaHei',
+    sans-serif;
+}
+:root.dark {
+  --accent: #88b4ff;
+  color-scheme: dark;
+  --paper: #161b23;
+  --ink: #e7eaf0;
+  --muted: #a6b3c2;
+  --line: #3b4450;
+  --panel: #242c39;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2 {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #168fc8;
+  outline-offset: 2px;
+}
+button:hover {
+  color: #0e90d2;
+}
+.moments strong:before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #16ad74;
+}
+.moments .FROZEN:before,
+.moments .FINISHED_FROZEN:before {
+  background: #f39523;
+}
+.moments {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.moments strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.moments .FINISHED:before {
+  background: #0e90d2;
+}
+.moments .PENDING:before {
+  background: #94a1b1;
+}
+.track {
+  height: 16px;
+  background: var(--panel);
+  margin: 8px 0;
+  box-shadow: inset 0 1px 3px #3332;
+  position: relative;
+}
+.track div {
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, #ffffff25 0 9px, transparent 9px 18px), #0e90d2;
+  position: relative;
+}
+.track i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: #9baabc;
+}
+.empty {
+  text-align: center;
+  padding: 32px;
+  font: 14px var(--mono);
+  color: var(--muted);
+}
+.empty button {
+  color: #0083ba;
+}

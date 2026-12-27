@@ -1,0 +1,91 @@
+@import 'tailwindcss' source(none);
+@import 'tw-animate-css';
+@source './';
+@source '../components/ui';
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --background: #f8f9fa;
+  --foreground: #191c20;
+  --card: #fff;
+  --primary: #18191b;
+  --primary-foreground: #fafafa;
+  --muted: #f0f2f4;
+  --muted-foreground: #656971;
+  --destructive: #bb2436;
+  --border: #e3e5e7;
+  --input: #d8dbdf;
+  --ring: #89939e;
+}
+.dark {
+  color-scheme: dark;
+  --background: #101113;
+  --foreground: #fafafa;
+  --card: #191b1e;
+  --primary: #efefef;
+  --primary-foreground: #18191b;
+  --muted: #27292d;
+  --muted-foreground: #adb2bc;
+  --destructive: #f16c78;
+  --border: #34373d;
+  --input: #46494f;
+  --ring: #848a95;
+}
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground text-sm antialiased;
+  }
+  h1 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  h2 {
+    @apply text-lg font-semibold;
+  }
+  h1,
+  h2,
+  p,
+  td,
+  code {
+    overflow-wrap: anywhere;
+  }
+  button:not(:disabled),
+  [role='menuitem'],
+  [role='menuitemradio'],
+  summary {
+    cursor: pointer;
+  }
+  .lucide {
+    @apply size-4 shrink-0;
+  }
+}

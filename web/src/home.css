@@ -1,0 +1,176 @@
+.directory {
+  width: min(1120px, 89%);
+  margin: 24px auto 64px;
+}
+.directory header,
+.contest-search,
+.browse,
+.contest-link h2 {
+  display: flex;
+  align-items: center;
+}
+.directory header {
+  gap: 16px;
+}
+.directory header button {
+  width: 40px;
+  height: 42px;
+}
+.contest-search {
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+  height: 46px;
+  padding: 0 12px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.contest-search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  color: var(--ink);
+  outline: none;
+  font-size: 17px;
+}
+.contest-search input::placeholder {
+  color: var(--muted);
+}
+.contest-search kbd {
+  font: 13px var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+.browse {
+  position: relative;
+  width: fit-content;
+  gap: 8px;
+  font-size: 15px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  margin-top: 16px;
+}
+.browse svg,
+.browse span {
+  color: var(--muted);
+}
+.browse span {
+  font: 13px var(--mono);
+}
+.browse select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+  font-size: 16px;
+}
+.browse:hover {
+  background: var(--panel);
+}
+.browse:focus-within,
+.contest-search:focus-within,
+.contest-link:focus-visible {
+  outline: 2px solid #168fc8;
+  outline-offset: 2px;
+}
+.directory ul {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.contest-link {
+  display: grid;
+  grid-template-columns: minmax(310px, 40%) 44% 1fr;
+  align-items: end;
+  gap: 11px 0;
+  padding: 21px 0 14px;
+  border-bottom: 2px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.contest-link h2 {
+  grid-column: 1 / -1;
+  gap: 14px;
+  min-width: 0;
+  font: 500 clamp(20px, 1.85vw, 26px)/1.4 Georgia, 'Songti SC', SimSun, serif;
+  overflow-wrap: anywhere;
+}
+.contest-link img {
+  flex-shrink: 0;
+}
+.contest-link h2 small {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font: 13px/1.5 system-ui, sans-serif;
+}
+.schedule {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.schedule time,
+.contest-progress {
+  font: 600 15px/1.45 var(--mono);
+}
+.schedule time {
+  font-weight: 500;
+}
+.schedule sup {
+  font: 11px var(--mono);
+  margin-left: 3px;
+}
+.contest-progress .moments {
+  justify-content: center;
+}
+.contest-progress .track {
+  margin: 4px 0 0;
+  height: 16px;
+}
+.open-board {
+  justify-self: end;
+  display: grid;
+  width: 60px;
+  height: 38px;
+  justify-items: center;
+  background: linear-gradient(transparent 42%, light-dark(#91d6ff, #245784) 42%);
+}
+.open-board svg {
+  transition: transform 150ms;
+}
+.contest-link:is(:hover, :focus-visible) h2 {
+  color: var(--accent);
+}
+.contest-link:is(:hover, :focus-visible) svg {
+  transform: translateX(5px);
+}
+@media (max-width: 860px) {
+  .directory { width: 93%; }
+  .contest-link { grid-template-columns: 306px 1fr 82px; }
+}
+@media (max-width: 650px) {
+  .directory { margin-top: 14px; width: 91%; }
+  .directory header { gap: 6px; }
+  .contest-search { height: 42px; gap: 6px; }
+  .contest-search kbd { display: none; }
+  .browse { margin-top: 12px; }
+  .directory ul { margin-top: 4px; }
+  .contest-link { grid-template-columns: 1fr auto; gap: 9px; padding: 18px 0; }
+  .contest-link h2 { font-size: 19px; gap: 10px; align-items: start; }
+  .contest-link img { width: 28px; height: 28px; }
+  .schedule, .schedule time, .contest-progress { font-size: 13px; }
+  .schedule sup { font-size: 9px; }
+  .open-board { grid-area: 2 / 2; align-self: center; width: 40px; height: 30px; }
+  .open-board svg { width: 25px; height: 25px; }
+  .contest-progress { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+  .contest-progress .track { flex: 1; height: 10px; margin: 0; }
+  .contest-progress .moments { white-space: nowrap; }
+  .contest-progress .moments strong:before { width: 8px; height: 8px; }
+}

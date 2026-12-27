@@ -1,0 +1,109 @@
+/* Keep XCPCIO's language, theme and zoom controls. Use ordinary site links
+   instead of its Vue router for navigation outside the embedded board. */
+#app .nav a[href="/"],
+#app .nav a[target="_blank"],
+#app main > footer,
+html:not([data-resolver]) #app button[title="Resolver"],
+body:has(#app .title.font-serif) #return-board {
+  display: none;
+}
+
+.contest-nav {
+  display: flex;
+  position: absolute;
+  z-index: 41;
+  top: 8px;
+  left: 16px;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.contest-nav a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.contest-nav img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contest-nav a:hover,
+.contest-credit a:hover {
+  text-decoration: underline;
+}
+
+.contest-credit {
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+#app {
+  height: auto;
+}
+
+#contest-status:not(:empty) {
+  position: absolute;
+  top: 60px;
+  width: 100%;
+  padding: 0 4%;
+  color: #aa570b;
+  text-align: center;
+  font-size: 14px;
+}
+
+.dark #contest-status:not(:empty) {
+  color: #ffc47a;
+}
+
+#contest-status:not(:empty) + #app main {
+  padding-top: 2rem;
+}
+
+#app .contest-secondary:empty {
+  display: none;
+}
+
+#app .contest-secondary {
+  display: block;
+  max-width: min(100%, 22em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.78em;
+  line-height: 1.25;
+  opacity: 0.75;
+}
+
+/* Fill the progress bar's content width on desktop. Keep XCPCIO's 980px
+   phone layout, zoom-to-fit and the nested detail tables untouched. */
+@media (min-width: 1001px) {
+  #app .rank-table-inner {
+    width: 100%;
+  }
+
+  /* The first and last cells each have 2px of outer border spacing. */
+  #app .rank-table-inner > div > div > table.standings {
+    width: calc(100% + 4px);
+    margin-inline: -2px;
+  }
+
+  #app .float-left .second-level-menu-item:first-child {
+    margin-left: 0 !important;
+  }
+}
+
+#app .title h1,
+#app .standings [line-clamp-2],
+#app [z-1999] h3,
+#app [z-1999] table[text-lg] td {
+  overflow-wrap: anywhere;
+}
+
+#app [z-1999] [role="group"] button,
+#app [z-1999] table[text-lg] td:first-child {
+  white-space: nowrap;
+}
